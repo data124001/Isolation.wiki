@@ -5,6 +5,8 @@ Isolation is achieved using optical coupling technology, allowing the attached c
 Connectors are clearly marked with the corresponding 40-pin numbers and the GPIO addresses used in Raspberry Pi applications.
 ## Input power supply requirements 
 The Isolation Board is designed to power the attached Raspberry Pi computer using the connectors marked Rpi 5V and Rpi 0V. This provides an alternative to the standard USB connector method of powering the Raspberry Pi. Connect a suitable power supply to these connectors to power the computer.
+![IMG-20240712-WA0000](https://github.com/user-attachments/assets/9becdc92-fe1e-41fa-b18b-9cf9caeccdc5)
+
 
 For powering the isolated devices, use the connectors marked Vin +24V, Vout +5V, and 0V Isolated Supply. The board can also accept a 12-volt supply if a lower voltage is preferred. Note that Vout +5V is separate from Rpi 5V to maintain isolation. Do not attempt to power the Raspberry Pi using Vout +5V. This output is intended for small input devices that require a 5V supply, such as encoders.
 ## Outputs
@@ -39,7 +41,7 @@ Example mymill.hal file:
 
 loadrt [KINS]KINEMATICS
 loadrt [EMCMOT]EMCMOT base_period_nsec=[EMCMOT]BASE_PERIOD servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS
-**loadrt hal_pi_gpio dir=0x1064C18 exclude=0**
+**loadrt hal_pi_gpio Dir=0x10e4e78 exclude=0**
 loadrt stepgen step_type=0,0
 
 addf hal_pi_gpio.read base-thread
