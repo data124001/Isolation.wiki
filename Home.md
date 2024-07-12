@@ -3,6 +3,7 @@
 The Industrial Isolation Board is designed to interface the Raspberry Pi mini computer, or any other pin-compatible controller, with real-world devices such as motors, solenoids, relays, proximity switches, and limit switches. It provides the added protection of isolation at convenient voltage levels.
 Isolation is achieved using optical coupling technology, allowing the attached computer to communicate with real-world devices through light beams. This ensures there is no electrical connection between the computer and the external devices, protecting the computer from electrical disturbances.
 Connectors are clearly marked with the corresponding 40-pin numbers and the GPIO addresses used in Raspberry Pi applications.
+
 ![IMG-20240712-WA0000](https://github.com/user-attachments/assets/9becdc92-fe1e-41fa-b18b-9cf9caeccdc5)
 
 ## Input power supply requirements 
