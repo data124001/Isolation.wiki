@@ -44,7 +44,7 @@ Linux CNC is a free and open-source software that can drive various CNC machines
    * Open the new folder created by the configuration wizard and locate the mymill.hal file (or the name you assigned to your configuration).
    * Replace any mention of Parport with the hal_pi_gpio equivalent. Below is an example of what the file might look like and how to modify it.
 
-Extract of mymill.hal file:
+**Extract of mymill.hal file:**
 
 loadrt [KINS]KINEMATICS
 
