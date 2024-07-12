@@ -11,13 +11,13 @@ The Isolation Board is designed to power the attached Raspberry Pi computer usin
 
 For powering the isolated devices, use the connectors marked Vin +24V, Vout +5V, and 0V Isolated Supply. The board can also accept a 12-volt supply if a lower voltage is preferred. Note that Vout +5V is separate from Rpi 5V to maintain isolation. Do not attempt to power the Raspberry Pi using Vout +5V. This output is intended for small input devices that require a 5V supply, such as encoders.
 ## Outputs
-The Isolation Board features 11 outputs driven by MOSFETs, each capable of handling up to 2 amps. These outputs are configured as open drain, as illustrated below.
-
-![n_op](https://github.com/user-attachments/assets/78bdee0f-e344-4daf-b79e-7a4fb323f54e)
+The Isolation Board features 11 outputs driven by MOSFETs, each capable of handling up to 2 amps. These outputs are configured as open drain.
 
 To connect a device to an output, wire the positive side of the device to +V and the negative or ground side of the device to the output connector. The outputs can drive +V up to 24V DC.
 
-For inductive loads, such as coils, relays, and motors, a reverse-biased diode must be installed across the load as shown below. This diode is necessary to safely discharge the coil. Failure to install this diode can lead to damage to the MOSFET over time. Passive capacitive and resistive loads do not require the diode.
+![n_op](https://github.com/user-attachments/assets/78bdee0f-e344-4daf-b79e-7a4fb323f54e)
+
+For inductive loads, such as coils, relays, and motors, a reverse-biased diode must be installed across the load. This diode is necessary to safely discharge the coil. Failure to install this diode can lead to damage to the MOSFET over time. Passive capacitive and resistive loads do not require the diode.
 
 One of the outputs is designed to directly drive a DC spindle motor driver and therefore does not use a MOSFET driver. Instead, the output comes directly from the optical isolator transistor. This output is labeled GPIO5 / Pin 29 and is equipped with a pull-up resistor labeled +10V at the connector.
 
