@@ -44,15 +44,15 @@ Linux CNC is a free and open-source software that can drive various CNC machines
    * Open the new folder created by the configuration wizard and locate the mymill.hal file (or the name you assigned to your configuration).
    * Replace any mention of Parport with the hal_pi_gpio equivalent. Below is an example of what the file might look like and how to modify it.
 
-Example mymill.hal file:
+Extract of mymill.hal file:
 
 loadrt [KINS]KINEMATICS
 loadrt [EMCMOT]EMCMOT base_period_nsec=[EMCMOT]BASE_PERIOD servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS
-**loadrt hal_pi_gpio Dir=0x10e4e78 exclude=0**
+**_loadrt hal_pi_gpio Dir=0x10e4e78 exclude=0_**
 loadrt stepgen step_type=0,0
 
-addf hal_pi_gpio.read base-thread
-addf hal_pi_gpio.write base-thread
+**_addf hal_pi_gpio.read base-thread_**
+**_addf hal_pi_gpio.write base-thread_**
 addf stepgen.make-pulses base-thread
 
 addf stepgen.capture-position servo-thread
@@ -60,43 +60,11 @@ addf motion-command-handler servo-thread
 addf motion-controller servo-thread
 addf stepgen.update-freq servo-thread
 
-net xstep          => hal_pi_gpio.pin-29-out
-net xdir            => hal_pi_gpio.pin-31-out
-net zstep          => hal_pi_gpio.pin-32-out
-net zdir            => hal_pi_gpio.pin-33-out
+**_net xstep          => hal_pi_gpio.pin-29-out_**
+**_net xdir           => hal_pi_gpio.pin-31-out_**
+**_net zstep          => hal_pi_gpio.pin-32-out_**
+**_net zdir           => hal_pi_gpio.pin-33-out_**
 
-setp stepgen.0.position-scale [JOINT_0]SCALE
-setp stepgen.0.steplen 1
-setp stepgen.0.stepspace 0
-setp stepgen.0.dirhold 35000
-setp stepgen.0.dirsetup 35000
-setp stepgen.0.maxaccel [JOINT_0]STEPGEN_MAXACCEL
-net xpos-cmd joint.0.motor-pos-cmd => stepgen.0.position-cmd
-net xpos-fb stepgen.0.position-fb => joint.0.motor-pos-fb
-net xstep <= stepgen.0.step
-net xdir <= stepgen.0.dir
-net xenable joint.0.amp-enable-out => stepgen.0.enable
-
-setp stepgen.1.position-scale [JOINT_1]SCALE
-setp stepgen.1.steplen 1
-setp stepgen.1.stepspace 0
-setp stepgen.1.dirhold 35000
-setp stepgen.1.dirsetup 35000
-setp stepgen.1.maxaccel [JOINT_1]STEPGEN_MAXACCEL
-net zpos-cmd joint.1.motor-pos-cmd => stepgen.1.position-cmd
-net zpos-fb stepgen.1.position-fb => joint.1.motor-pos-fb
-net zstep <= stepgen.1.step
-net zdir <= stepgen.1.dir
-net zenable joint.1.amp-enable-out => stepgen.1.enable
-
-net estop-out <= iocontrol.0.user-enable-out
-net estop-out => iocontrol.0.emc-enable-in
-
-loadusr -W hal_manualtoolchange
-net tool-change iocontrol.0.tool-change => hal_manualtoolchange.change
-net tool-changed iocontrol.0.tool-changed <= hal_manualtoolchange.changed
-net tool-number iocontrol.0.tool-prep-number => hal_manualtoolchange.number
-net tool-prepare-loopback iocontrol.0.tool-prepare => iocontrol.0.tool-prepared
 
 The xstep, xdir, zstep, and zdir are just examples of outputs. Make sure to replace each Parport reference with the appropriate GPIO pin mapping using hal_pi_gpio. Adjust the pin numbers to match your setup.
 
