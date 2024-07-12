@@ -71,13 +71,13 @@ addf motion-controller servo-thread
 addf stepgen.update-freq servo-thread
 
 
-**_net xstep          => hal_pi_gpio.pin-29-out # This line needs to be modified_**
+**_net xstep => hal_pi_gpio.pin-29-out # This line needs to be modified_**
 
-**_net xdir           => hal_pi_gpio.pin-31-out # This line needs to be modified_**
+**_net xdir => hal_pi_gpio.pin-31-out # This line needs to be modified_**
 
-**_net zstep          => hal_pi_gpio.pin-32-out # This line needs to be modified_**
+**_net zstep => hal_pi_gpio.pin-32-out # This line needs to be modified_**
 
-**_net zdir           => hal_pi_gpio.pin-33-out # This line needs to be modified_**
+**_net zdir => hal_pi_gpio.pin-33-out # This line needs to be modified_**
 
 
 
