@@ -84,6 +84,7 @@ addf stepgen.update-freq servo-thread
 The xstep, xdir, zstep, and zdir are just examples of outputs. Make sure to replace each Parport reference with the appropriate GPIO pin mapping using hal_pi_gpio. Adjust the pin numbers to match your setup.
 
 **Final Steps**
+
 Save the changes and run Linux CNC with the Industrial Isolation Board powered. You should see LEDs light up, indicating the state of the IO:
 * Green LEDs indicate inputs.
 * Orange LEDs indicate outputs.
