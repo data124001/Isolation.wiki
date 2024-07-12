@@ -47,23 +47,38 @@ Linux CNC is a free and open-source software that can drive various CNC machines
 Extract of mymill.hal file:
 
 loadrt [KINS]KINEMATICS
+
 loadrt [EMCMOT]EMCMOT base_period_nsec=[EMCMOT]BASE_PERIOD servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS
+
 **_loadrt hal_pi_gpio Dir=0x10e4e78 exclude=0_**
+
 loadrt stepgen step_type=0,0
 
+
 **_addf hal_pi_gpio.read base-thread_**
+
 **_addf hal_pi_gpio.write base-thread_**
+
 addf stepgen.make-pulses base-thread
 
+
 addf stepgen.capture-position servo-thread
+
 addf motion-command-handler servo-thread
+
 addf motion-controller servo-thread
+
 addf stepgen.update-freq servo-thread
 
+
 **_net xstep          => hal_pi_gpio.pin-29-out_**
+
 **_net xdir           => hal_pi_gpio.pin-31-out_**
+
 **_net zstep          => hal_pi_gpio.pin-32-out_**
+
 **_net zdir           => hal_pi_gpio.pin-33-out_**
+
 
 
 The xstep, xdir, zstep, and zdir are just examples of outputs. Make sure to replace each Parport reference with the appropriate GPIO pin mapping using hal_pi_gpio. Adjust the pin numbers to match your setup.
