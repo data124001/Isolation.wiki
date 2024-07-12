@@ -12,16 +12,22 @@ The Isolation Board is designed to power the attached Raspberry Pi computer usin
 For powering the isolated devices, use the connectors marked Vin +24V, Vout +5V, and 0V Isolated Supply. The board can also accept a 12-volt supply if a lower voltage is preferred. Note that Vout +5V is separate from Rpi 5V to maintain isolation. Do not attempt to power the Raspberry Pi using Vout +5V. This output is intended for small input devices that require a 5V supply, such as encoders.
 ## Outputs
 The Isolation Board features 11 outputs driven by MOSFETs, each capable of handling up to 2 amps. These outputs are configured as open drain, as illustrated below.
-![op1](https://github.com/data124001/Isolation/assets/174455171/936aa2cc-3382-45d5-925d-218b41cf6ab2)
+
+![n_op](https://github.com/user-attachments/assets/78bdee0f-e344-4daf-b79e-7a4fb323f54e)
+
 To connect a device to an output, wire the positive side of the device to +V and the negative or ground side of the device to the output connector. The outputs can drive +V up to 24V DC.
 
 For inductive loads, such as coils, relays, and motors, a reverse-biased diode must be installed across the load as shown below. This diode is necessary to safely discharge the coil. Failure to install this diode can lead to damage to the MOSFET over time. Passive capacitive and resistive loads do not require the diode.
 
 One of the outputs is designed to directly drive a DC spindle motor driver and therefore does not use a MOSFET driver. Instead, the output comes directly from the optical isolator transistor. This output is labeled GPIO5 / Pin 29 and is equipped with a pull-up resistor labeled +10V at the connector.
+
 ![op2](https://github.com/data124001/Isolation/assets/174455171/954af68f-30a1-40c0-a4cd-edc304b42b9e)
+
 ## Inputs
 The inputs on the Isolation Board need to be switched to 0 volts (ground) to activate. The optical coupler is powered at the positive terminal on the board, with the negative terminal brought out to the connector. Grounding the connector terminal completes the circuit, activating the isolation device and transmitting the signal to the Raspberry Pi via light.
-![ip](https://github.com/data124001/Isolation/assets/174455171/45c3bc30-4b09-4045-8319-a8c94733c598)
+
+![n_ip](https://github.com/user-attachments/assets/a0259977-95b3-4fd3-81b5-e03370fbcfc5)
+
 ## Software
 Any Raspberry Pi software that can read and write to the 40-pin GPIO connector can utilize the Industrial Isolation Board to control and monitor real-world devices and instruments. Below is an example of a Python program to read inputs and transfer the data to the outputs.
 
