@@ -85,10 +85,12 @@ The xstep, xdir, zstep, and zdir are just examples of outputs. Make sure to repl
 
 **Final Steps**
 
-Save the changes and run Linux CNC with the Industrial Isolation Board powered. You should see LEDs light up, indicating the state of the IO:
+Save the changes and run Linux CNC with the Industrial Isolation Board powered. You should see the Blue LEDs light up.
+
 * Green LEDs indicate inputs.
 * Orange LEDs indicate MOSFET outputs.
 * Red LED indicates the opto output.
 * Blue LEDs indicate supply voltage (24v and Rpi 5v) health.
 * The red Aard-Verk eye LED indicates the 3v3 supply from the Raspberry Pi board.
+
 These indicators will help you verify that the board and the connected devices are functioning correctly.
