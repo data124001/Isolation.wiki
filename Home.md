@@ -3,10 +3,10 @@
 The Industrial Isolation Board is designed to interface the Raspberry Pi mini computer, or any other pin-compatible controller, with real-world devices such as motors, solenoids, relays, proximity switches, and limit switches. It provides the added protection of isolation at convenient voltage levels.
 Isolation is achieved using optical coupling technology, allowing the attached computer to communicate with real-world devices through light beams. This ensures there is no electrical connection between the computer and the external devices, protecting the computer from electrical disturbances.
 Connectors are clearly marked with the corresponding 40-pin numbers and the GPIO addresses used in Raspberry Pi applications.
-## Input power supply requirements 
-The Isolation Board is designed to power the attached Raspberry Pi computer using the connectors marked Rpi 5V and Rpi 0V. This provides an alternative to the standard USB connector method of powering the Raspberry Pi. Connect a suitable power supply to these connectors to power the computer.
 ![IMG-20240712-WA0000](https://github.com/user-attachments/assets/9becdc92-fe1e-41fa-b18b-9cf9caeccdc5)
 
+## Input power supply requirements 
+The Isolation Board is designed to power the attached Raspberry Pi computer using the connectors marked Rpi 5V and Rpi 0V. This provides an alternative to the standard USB connector method of powering the Raspberry Pi. Connect a suitable power supply to these connectors to power the computer.
 
 For powering the isolated devices, use the connectors marked Vin +24V, Vout +5V, and 0V Isolated Supply. The board can also accept a 12-volt supply if a lower voltage is preferred. Note that Vout +5V is separate from Rpi 5V to maintain isolation. Do not attempt to power the Raspberry Pi using Vout +5V. This output is intended for small input devices that require a 5V supply, such as encoders.
 ## Outputs
