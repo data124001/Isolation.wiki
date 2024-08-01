@@ -11,7 +11,7 @@ The Isolation Board is designed to power the attached Raspberry Pi computer usin
 
 For powering the isolated devices, use the connectors marked Vin +24V, Vout +5V, and 0V Isolated Supply. The board can also accept a 12-volt supply if a lower voltage is preferred. Note that Vout +5V is separate from Rpi 5V to maintain isolation. Do not attempt to power the Raspberry Pi using Vout +5V. This output is intended for small input devices that require a 5V supply, such as encoders.
 ## Outputs
-The Isolation Board features 11 outputs driven by MOSFETs, each capable of handling up to 2 amps. These outputs are configured as open drain.
+The Isolation Board features 11 outputs driven by MOSFETs, each capable of handling up to 2 amps. These outputs are configured as open drain. Maximum switching frequency is 80 Khz.
 
 To connect a device to an output, wire the positive side of the device to +V and the negative or ground side of the device to the output connector. The outputs can drive +V up to 24V DC.
 
@@ -24,7 +24,7 @@ One of the outputs is designed to directly drive a DC spindle motor driver and t
 ![op2](https://github.com/data124001/Isolation/assets/174455171/954af68f-30a1-40c0-a4cd-edc304b42b9e)
 
 ## Inputs
-The inputs on the Isolation Board need to be switched to 0 volts (ground) to activate. The optical coupler is powered at the positive terminal on the board, with the negative terminal brought out to the connector. Grounding the connector terminal completes the circuit, activating the isolation device and transmitting the signal to the Raspberry Pi via light.
+The inputs on the Isolation Board need to be switched to 0 volts (ground) to activate. The optical coupler is powered at the positive terminal on the board, with the negative terminal brought out to the connector. Grounding the connector terminal completes the circuit, activating the isolation device and transmitting the signal to the Raspberry Pi via light. Maximum switching frequency is 10 Khz.
 
 ![n_ip](https://github.com/user-attachments/assets/a0259977-95b3-4fd3-81b5-e03370fbcfc5)
 
