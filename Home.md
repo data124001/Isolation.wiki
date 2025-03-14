@@ -1,17 +1,21 @@
-# Aard-Verk CNC Industrial Isolation V1.1
+# Aard-Verk CNC Industrial Isolation
 ## Introduction
 The Industrial Isolation Board is designed to interface the Raspberry Pi mini computer, or any other pin-compatible controller, with real-world devices such as motors, solenoids, relays, proximity switches, and limit switches. It provides the added protection of isolation at convenient voltage levels.
 Isolation is achieved using optical coupling technology, allowing the attached computer to communicate with real-world devices through light beams. This ensures there is no electrical connection between the computer and the external devices, protecting the computer from electrical disturbances.
 Connectors are clearly marked with the corresponding 40-pin numbers and the GPIO addresses used in Raspberry Pi applications.
 
+## Version 1.0
+![Screenshot 2025-03-14 152228](https://github.com/user-attachments/assets/1a3e07e5-bd08-4749-9658-751be713367c)
+
+## Version 1.1
 ![IMG-20240712-WA0000](https://github.com/user-attachments/assets/9becdc92-fe1e-41fa-b18b-9cf9caeccdc5)
 
 ## Input power supply requirements 
-The Isolation Board is designed to power the attached Raspberry Pi computer using the connectors marked Rpi 5V and Rpi 0V. This provides an alternative to the standard USB connector method of powering the Raspberry Pi. Connect a suitable power supply to these connectors to power the computer.
+The Isolation Board version 1.1 is designed to power the attached Raspberry Pi computer using the connectors marked Rpi 5V and Rpi 0V. This provides an alternative to the standard USB connector method of powering the Raspberry Pi. Connect a suitable power supply to these connectors to power the computer.
 
-For powering the isolated devices, use the connectors marked Vin +24V, Vout +5V, and 0V Isolated Supply. The board can also accept a 12-volt supply if a lower voltage is preferred. Note that Vout +5V is separate from Rpi 5V to maintain isolation. Do not attempt to power the Raspberry Pi using Vout +5V. This output is intended for small input devices that require a 5V supply, such as encoders.
+For powering the isolated devices, use the connectors marked Vin +24V, Vout +5V (v1.1 only), and 0V Isolated Supply (v1.1 only). The board can also accept a 12-volt supply if a lower voltage is preferred. Note that Vout +5V is separate from Rpi 5V to maintain isolation. Do not attempt to power the Raspberry Pi using Vout +5V. This output is intended for small input devices that require a 5V supply, such as encoders.
 ## Outputs
-The Isolation Board features 11 outputs driven by MOSFETs, each capable of handling up to 2 amps. These outputs are configured as open drain. Maximum switching frequency is 80 Khz.
+The Isolation Board features 11 outputs (12 on version 1.0) driven by MOSFETs, each capable of handling up to 2 amps. These outputs are configured as open drain. Maximum switching frequency is 80 Khz.
 
 To connect a device to an output, wire the positive side of the device to +V and the negative or ground side of the device to the output connector. The outputs can drive +V up to 24V DC.
 
@@ -19,7 +23,7 @@ To connect a device to an output, wire the positive side of the device to +V and
 
 For inductive loads, such as coils, relays, and motors, a reverse-biased diode must be installed across the load. This diode is necessary to safely discharge the coil. Failure to install this diode can lead to damage to the MOSFET over time. Passive capacitive and resistive loads do not require the diode.
 
-One of the outputs is designed to directly drive a DC spindle motor driver and therefore does not use a MOSFET driver. Instead, the output comes directly from the optical isolator transistor. This output is labeled GPIO5 / Pin 29 and is equipped with a pull-up resistor labeled +10V at the connector.
+On version 1.1, one of the outputs does not use a MOSFET driver. Instead, the output comes directly from the optical isolator transistor. This output is labeled GPIO5 / Pin 29 and is equipped with a pull-up resistor labeled +10V at the connector.
 
 ![op2](https://github.com/data124001/Isolation/assets/174455171/954af68f-30a1-40c0-a4cd-edc304b42b9e)
 
@@ -29,11 +33,11 @@ The inputs on the Isolation Board need to be switched to 0 volts (ground) to act
 ![n_ip](https://github.com/user-attachments/assets/a0259977-95b3-4fd3-81b5-e03370fbcfc5)
 
 ## Software
-Any Raspberry Pi software that can read and write to the 40-pin GPIO connector can utilize the Industrial Isolation Board to control and monitor real-world devices and instruments. Below is an example of a Python program to read inputs and transfer the data to the outputs.
-
-<Python program>
+Any Raspberry Pi software that can read and write to the 40-pin GPIO connector can utilize the Industrial Isolation Board to control and monitor real-world devices and instruments.
 
 Linux CNC is a free and open-source software that can drive various CNC machines such as milling machines, lathes, 3D printers, laser cutters, plasma cutters, robot arms, hexapods, and more. To install the operating system and Linux CNC, visit https://linuxcnc.org/downloads/
+
+Note: Below is a guide, based on a version of LinuxCNC which has now updated, see linuxcnc.org for up to date information
 
 **Configuration Steps**
 1. Install Linux CNC: Follow the installation instructions on the Linux CNC website.
